@@ -6,12 +6,13 @@ from sqlalchemy import create_engine
 # Configuração da página
 st.set_page_config(page_title="IoT Analytics", layout="wide")
 
-# Conexão com o banco de dados (Ajuste a senha se necessário)
-DB_USER = 'postgres'
-DB_PASSWORD = 's5368'
-DB_HOST = 'localhost'
-DB_PORT = '5432'
-DB_NAME = 'postgres'
+# Conexão com o banco de dados
+DB_USER = os.getenv('DB_USER', 'postgres')
+DB_PASSWORD = os.getenv('DB_PASSWORD')
+DB_HOST = os.getenv('DB_HOST', 'localhost')
+DB_PORT = os.getenv('DB_PORT', '5432')
+DB_NAME = os.getenv('DB_NAME', 'postgres')
+
 DATABASE_URL = f"postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 engine = create_engine(DATABASE_URL)
 
